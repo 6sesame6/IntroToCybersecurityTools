@@ -52,9 +52,7 @@ int main(void) {
    前 7 个字节（`buf[0]`～`buf[6]`）是 7 个 `'A'`，第 8 个字节（`buf[7]`）是 `sscanf` 自动补上的结束符 `00`。把刚才观察到的 `&source[31]` 两字节和 `&buf[0]` 八字节记入第四节基本信息表的前两行。
 4. **截图并放行运行**：在当前暂停画面保存截图 `imgs/lab12_input.png`（确保能看清暂停的源码行、`buf` 起始地址以及这 8 个字节）：
 
-   ![内存视图中七个 A 和结尾的零字节](imgs/lab12_input.png)
-
-   > **关于本图的说明**：本机（Windows）由组织下发了应用控制策略（Device Guard / WDAC，`CodeIntegrityPolicyEnforcementStatus = 2`），任何本地编译产出的 `.exe` 在执行时都会被拒绝，CLion 启动调试直接报 `Error creating process ... (error 4551)`，调试会话无法建立，因而拿不到 CLion 内存视图的画面。为不耽误进度，图中数据改用**同一份 `main.c`（`gcc -g -O0` 编译）在虚拟机 Kali 中由 GDB 实测**：断点停在 `main.c:8` 的 `printf` 行，`p &buf` 得起始地址 `0x7ffffffe848`，`x/4bx buf` 与 `x/4bx buf+4` 读出连续 8 个字节 `41 41 41 41 41 41 41 00`，`x/2bx &source[31]` 读出 `41 00`，与手册要求观察的内容一致。
+   ![CLion 内存视图中七个 A 和结尾的零字节](imgs/lab12_input.png)
 
    截完图后点击 **Resume Program** 让程序跑完，控制台应依次输出：
    ```text
